@@ -1,0 +1,8 @@
+# Ignore everything, then allow source and docs only (no data, weights or logs)
+*
+!.gitignore
+!*.py
+!*.md
+!LICENSE
+!docs/
+!docs/*.md

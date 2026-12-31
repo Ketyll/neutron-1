@@ -1,0 +1,12 @@
+# Run: <name> (<date>)
+- Goal:
+- Git commit:
+- Hardware:
+- Command and config (batch, sequence length, precision, optimiser, LR, seed):
+- Data (sources, tokens):
+- Loss (train / validation per source, with steps):
+- Grad norm / loss scaling:
+- Throughput (tokens/s), peak memory, duration:
+- Checkpoints:
+- Problems:
+- Conclusion and next step:
