@@ -39,3 +39,15 @@ Values are maximum log-probability differences over llama.cpp's top 10.
 
 ## Not yet tested
 Quantisation, 65K context, training speed, model quality.
+
+## JAX / PyTorch parity (31 Dec 2026, `py test_jax.py`, CPU)
+```
+paramètres JAX : 1,058,987,072
+mini : sortie, écart relatif 4.6e-06
+mini : perte PyTorch 5.80761 | JAX 5.80761
+mini : pire gradient 8.6e-06 (blocks.1.mixer.in_proj_b.weight)
+largeur réelle : sortie, écart relatif 5.2e-06
+PARITÉ OK
+```
+Mini model: outputs, loss and gradients. Full width (4 layers, vocabulary 1,000): outputs only.
+Not tested: TPU, bf16 precision, multi-chip, throughput.

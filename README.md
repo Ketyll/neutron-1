@@ -13,6 +13,8 @@ A from-scratch, English-only, STEM-focused language model of about 1.06B paramet
 | `modele1b.py` | PyTorch model and self-tests (`py modele1b.py`) |
 | `tok_test.py` | Vocabulary size study (`data`, `train`, `eval`); edit `ROOT` for your paths |
 | `export_gguf.py` | Random-weight mini model to GGUF, compared with llama.cpp |
+| `neutron_jax.py` | JAX model, same parameter names as PyTorch |
+| `test_jax.py` | PyTorch / JAX parity test |
 | `docs/` | Architecture, decisions, results, issues, run template |
 
-Requirements: `torch`, `tokenizers<1`, `datasets`, `ftfy`, `gguf`, llama.cpp.
+Requirements: `torch`, `jax`, `tokenizers<1`, `datasets`, `ftfy`, `gguf`, llama.cpp.
