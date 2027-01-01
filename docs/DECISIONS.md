@@ -14,3 +14,7 @@
 - **Attention output gate** kept, following Qwen3.5.
 - **Model named NEUTRON 1.**
 - **TPU work postponed** pending compute availability.
+
+## 2027-01-01 - Code mix: 45% Python (was 60%)
+- Estimated unique Python tokens after filtering: ~3.7B; 60% of the 7.5B code target would need 4.5B.
+- All code languages: ~16.7B available; arXiv ~6.0B (target 3.5B); books ~9.0B (target 1.5B). Estimates extrapolated from the 50 MB sample.

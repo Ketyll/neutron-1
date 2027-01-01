@@ -168,7 +168,7 @@ def code_stream(repo):
     while live:
         langs = list(live)
         others = max(1, len([k for k in langs if k != "Python"]))
-        lang = rng.choices(langs, [0.6 if k == "Python" else 0.4 / others for k in langs])[0]
+        lang = rng.choices(langs, [0.45 if k == "Python" else 0.55 / others for k in langs])[0]
         row = next(live[lang], None)
         if row is None:
             del live[lang]
@@ -261,8 +261,44 @@ def sample(mb, only=None):
     print("écrit docs/DATA_REPORT.md ; relis data_sample/audit/")
 
 
+def sizes():
+    """Estime les tokens disponibles (après filtres) dans les sources .json.gz."""
+    from huggingface_hub import HfFileSystem
+    fs = HfFileSystem()
+    # tokens gardés par caractère brut, mesurés sur l'échantillon de 50 Mo
+    per_char = {"code": 5.3 / 50, "arxiv": 15.1 / 50, "books": 9.5 / 50}
+    for name, repo, config, kind, target, passes in SOURCES:
+        if name not in per_char:
+            continue
+        files = sorted(fs.glob(f"datasets/{repo}/**/*.json*.gz"))
+        groups = {}
+        for f in files:
+            key = name
+            if name == "code":
+                with fs.open(f, "rb", block_size=2**16) as raw, gzip.open(raw, "rt", encoding="utf-8") as h:
+                    key = json.loads(h.readline())["metadata"].get("language")
+                if key not in CODE_LANGS:
+                    continue
+            groups.setdefault(key, []).append((f, fs.info(f)["size"]))
+        total = 0
+        for key, group in groups.items():
+            with fs.open(group[0][0], "rb") as raw, gzip.open(raw, "rt", encoding="utf-8") as h:
+                chars = 0
+                for i, line in enumerate(h):
+                    chars += len(json.loads(line)["text"])
+                    if i >= 3000 or chars > 30e6:
+                        break
+                ratio = chars / raw.tell()
+            tokens = sum(n for _, n in group) * ratio * per_char[name] / 1e9
+            total += tokens
+            print(f"{name:6} {key:12} {len(group):3} fichiers  ~{tokens:.1f} milliards de tokens", flush=True)
+        print(f"{name:6} TOTAL ~{total:.1f} milliards (visé : {target})", flush=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "probe":
         probe()
+    elif sys.argv[1] == "sizes":
+        sizes()
     else:
         sample(float(sys.argv[2]) if len(sys.argv) > 2 else 50, sys.argv[3] if len(sys.argv) > 3 else None)
